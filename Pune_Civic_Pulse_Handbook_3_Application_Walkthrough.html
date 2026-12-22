@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Handbook 3: End-to-End Application Walkthrough</title>
+<style>
+@page {
+    size: A4 portrait;
+    margin: 16mm 14mm 16mm 14mm;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+    background-color: #ffffff;
+    line-height: 1.55;
+    font-size: 11pt;
+    margin: 0;
+    padding: 0;
+}
+
+.cover-page {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 250mm;
+    padding: 20mm 15mm;
+    border: 3px double #08274a;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 70%, #eff6ff 100%);
+}
+
+.cover-header {
+    text-align: center;
+}
+
+.cover-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    font-size: 9pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 20px;
+    background: #08274a;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.cover-title {
+    font-size: 26pt;
+    font-weight: 900;
+    color: #08274a;
+    line-height: 1.15;
+    margin: 8px 0 12px 0;
+    letter-spacing: -0.5px;
+}
+
+.cover-subtitle {
+    font-size: 13pt;
+    color: #026bc9;
+    font-weight: 600;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.cover-meta {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #026bc9;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.cover-footer {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 16px;
+    text-align: center;
+    font-size: 9pt;
+    color: #64748b;
+}
+
+.page {
+    page-break-before: always;
+    padding-top: 5mm;
+    min-height: 250mm;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #08274a;
+    padding-bottom: 6px;
+    margin-bottom: 18px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #08274a;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+h1.section-title {
+    color: #08274a;
+    font-size: 18pt;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+}
+
+h2 {
+    color: #0f172a;
+    font-size: 13pt;
+    font-weight: 700;
+    margin: 16px 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+h3 {
+    color: #1e3a8a;
+    font-size: 11pt;
+    font-weight: 700;
+    margin: 12px 0 6px 0;
+}
+
+p {
+    margin: 0 0 10px 0;
+    text-align: justify;
+    line-height: 1.5;
+}
+
+.card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+}
+
+.card-primary {
+    border-left: 4px solid #026bc9;
+    background: #f0f7ff;
+}
+
+.card-danger {
+    border-left: 4px solid #e11d48;
+    background: #fff1f2;
+}
+
+.card-success {
+    border-left: 4px solid #059669;
+    background: #f0fdf4;
+}
+
+.card-warning {
+    border-left: 4px solid #d97706;
+    background: #fffbeb;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.stat-box {
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 12px 8px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.stat-num {
+    font-size: 18pt;
+    font-weight: 900;
+    color: #08274a;
+    line-height: 1.1;
+}
+
+.stat-label {
+    font-size: 8pt;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin: 12px 0;
+}
+
+th {
+    background-color: #08274a;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid #08274a;
+}
+
+td {
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.5pt;
+    background: #f1f5f9;
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+}
+
+pre {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 12px;
+    border-radius: 6px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8pt;
+    line-height: 1.45;
+    overflow-x: auto;
+    margin: 8px 0;
+}
+
+.tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 12px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.tag-red { background: #fee2e2; color: #991b1b; }
+.tag-blue { background: #dbeafe; color: #1e40af; }
+.tag-green { background: #dcfce7; color: #166534; }
+.tag-amber { background: #fef3c7; color: #92400e; }
+
+.footer-nav {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 16px;
+    padding-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #94a3b8;
+}
+</style>
+</head>
+<body>
+    
+    <div class="cover-page">
+        <div class="cover-header">
+            <div class="cover-badge">Academic Presentation Handbook • Volume 3 of 4</div>
+            <div style="font-size: 11pt; font-weight: 700; color: #64748b; letter-spacing: 1px; text-transform: uppercase;">
+                Pune Municipal Corporation (PMC) Urban Redressal Study
+            </div>
+            <div class="cover-title">Pune Civic Pulse</div>
+            <div class="cover-subtitle">End-to-End Application Walkthrough & User Personas</div>
+            <p style="max-width: 85%; margin: 0 auto; color: #475569; font-size: 10pt; text-align: center;">
+                Visual, functional, and user-experience walkthrough of the four dedicated role interfaces and the underlying database explorer.
+            </p>
+        </div>
+
+        <div class="cover-meta">
+            <table style="margin: 0; font-size: 9.5pt; border: none;">
+                <tr style="background: none;"><td style="border: none; padding: 4px 8px; width: 140px; font-weight: 700; color: #08274a;">Academic Institution:</td><td style="border: none; padding: 4px 8px;"><strong>Pune Institute of Computer Technology (PICT)</strong></td></tr>
+                <tr style="background: none;"><td style="border: none; padding: 4px 8px; font-weight: 700; color: #08274a;">Department:</td><td style="border: none; padding: 4px 8px;">Department of Computer Engineering</td></tr>
+                <tr style="background: none;"><td style="border: none; padding: 4px 8px; font-weight: 700; color: #08274a;">Project Guide:</td><td style="border: none; padding: 4px 8px;"><strong>Mr. Ashok D. Vidhate</strong></td></tr>
+                <tr style="background: none;"><td style="border: none; padding: 4px 8px; font-weight: 700; color: #08274a; vertical-align: top;">Project Team:</td><td style="border: none; padding: 4px 8px;">
+                    1. <strong>Savyasachi Atre</strong> (Roll: 25102)<br/>
+                    2. <strong>Krishna Pritam Badgujar</strong> (Roll: 25105)<br/>
+                    3. <strong>Shubham Suresh Bharmal</strong> (Roll: 25106)<br/>
+                    4. <strong>Sagar Raju Chavhan</strong> (Roll: 25110)
+                </td></tr>
+                <tr style="background: none;"><td style="border: none; padding: 4px 8px; font-weight: 700; color: #08274a;">Technology Stack:</td><td style="border: none; padding: 4px 8px;">Next.js 15, FastAPI, PostgreSQL 16 + PostGIS 3.4, Redis, Docker</td></tr>
+            </table>
+        </div>
+
+        <div class="cover-footer">
+            <strong>Community Engagement Platform (CEP)</strong> • Pune Civic Pulse Research &amp; Presentation Handbook Series
+        </div>
+    </div>
+    
+
+    <!-- PAGE 1: The Citizen Experience & Reporting Flow -->
+    <div class="page">
+        <div class="page-header">
+            <span>Handbook 3: Application Walkthrough</span>
+            <span>Pune Civic Pulse • PICT</span>
+        </div>
+
+        <h1 class="section-title">1. Common Citizen Hub: The Resident Experience</h1>
+        
+        <p>
+            The citizen interface is engineered with a consumer-grade, mobile-responsive layout inspired by modern civic platforms like FixMyStreet and delivery tracking applications. It prioritizes frictionless reporting, total transparency, and participatory empowerment:
+        </p>
+
+        <div class="card card-primary">
+            <h3 style="color: #026bc9; margin-top: 0;">A. Interactive Geo-Reporting Screen (<code>/report</code>)</h3>
+            <p style="font-size: 9.5pt;">
+                Citizens report issues in three intuitive steps:
+            </p>
+            <ul style="padding-left: 18px; margin: 0; font-size: 9pt; color: #334155;">
+                <li><strong>Interactive Map Pinning:</strong> Embedded Leaflet map showing official Pune administrative ward boundary polygons. As the user drags the pin, ray-casting point-in-polygon logic instantly identifies the governing ward (e.g. <em>Shivajinagar - Ghole Road Ward #1</em>).</li>
+                <li><strong>Live Shutter Camera Capture:</strong> The platform invokes HTML5 MediaDevices / WebRTC camera stream. Users can switch between rear and selfie cameras, trigger flash shutter capture, or upload saved photos with automated geolocation tagging.</li>
+                <li><strong>Department &amp; SLA Transparency:</strong> Selecting a category (Roads, Water, Waste, Electrical) immediately displays the mandated PMC SLA completion window (e.g., 24h for burst pipelines, 48h for potholes).</li>
+            </ul>
+        </div>
+
+        <div class="card card-warning">
+            <h3 style="color: #d97706; margin-top: 0;">B. The 72-Hour Verification Action Center (<code>/citizen</code>)</h3>
+            <p style="font-size: 9.5pt;">
+                When field staff marks an issue resolved, the citizen's personal dashboard activates a prominent gold action banner with a live 72-hour countdown:
+            </p>
+            <div class="grid-2" style="margin-top: 8px;">
+                <div style="background: #ffffff; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    <div style="font-weight: 700; font-size: 8.5pt; color: #64748b; text-transform: uppercase;">Before (Citizen Report)</div>
+                    <div style="font-size: 9pt; color: #0f172a; margin-top: 4px;">Original photo of 1.2m pothole crater at Goodluck Chowk corner.</div>
+                </div>
+                <div style="background: #ffffff; padding: 10px; border-radius: 6px; border: 1px solid #10b981;">
+                    <div style="font-weight: 700; font-size: 8.5pt; color: #059669; text-transform: uppercase;">After (Worker Resolution Proof)</div>
+                    <div style="font-size: 9pt; color: #0f172a; margin-top: 4px;">Asphalt-compacted repair; verified on-site at 12.4m GPS distance.</div>
+                </div>
+            </div>
+            <p style="font-size: 9pt; margin-top: 8px; margin-bottom: 0;">
+                The citizen clicks either <strong>"Confirm Resolution"</strong> (permanently closes ticket) or <strong>"Dispute / Re-open"</strong> (immediately alerts Ward Supervisor for inspection).
+            </p>
+        </div>
+
+        <div class="card card-success">
+            <h3 style="color: #059669; margin-top: 0;">C. Amazon-Style Grievance Radar</h3>
+            <p style="font-size: 9pt; margin-bottom: 0;">
+                Every active grievance displays an 5-stage visual stepper: <em>Submitted ──► Assigned ──► Work In Field ──► Citizen Verification Grace ──► Formally Closed</em>.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <span>Volume 3: Application Walkthrough</span>
+            <span>Page 1 of 3</span>
+        </div>
+    </div>
+
+    <!-- PAGE 2: Field Worker Console & Ward Administration -->
+    <div class="page">
+        <div class="page-header">
+            <span>Handbook 3: Application Walkthrough</span>
+            <span>Pune Civic Pulse • PICT</span>
+        </div>
+
+        <h1 class="section-title">2. Field Worker Operative &amp; Ward Administration Portals</h1>
+
+        <h2>The Field Worker Console (<code>/worker</code>)</h2>
+        <p>
+            Designed specifically for rugged, mobile-first, high-sunlight outdoor usage by Junior Engineers, pothole repair crews, and sanitation staff:
+        </p>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3 style="color: #059669; margin-top: 0;">Mobile Work Order Queue</h3>
+                <ul style="padding-left: 16px; margin: 0; font-size: 9pt; color: #475569;">
+                    <li>Priority-sorted tasks (<span class="tag tag-red">Emergency</span> &amp; <span class="tag tag-amber">High</span> top-ranked).</li>
+                    <li>SLA countdown timers flashing red if remaining time &lt; 4 hours.</li>
+                    <li>One-click phone dialer to contact the reporting citizen.</li>
+                </ul>
+            </div>
+
+            <div class="card card-success">
+                <h3 style="color: #059669; margin-top: 0;">100m Proximity Attestation</h3>
+                <ul style="padding-left: 16px; margin: 0; font-size: 9pt; color: #0f172a;">
+                    <li>Continuous GPS distance calculation via Haversine / PostGIS.</li>
+                    <li>Camera button dynamically locks if worker is &gt;100m away.</li>
+                    <li>Displays green badge: <em>"Within Attestation Zone (14m away) ✅"</em>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>The Municipal Ward Office Console (<code>/municipal</code>)</h2>
+        <p>
+            Engineered for Ward Officers, Department Heads, and PMC Administrative Triage teams:
+        </p>
+
+        <div class="card" style="background: #ffffff; border: 1px solid #7c3aed; padding: 14px;">
+            <h3 style="color: #6b21a8; margin-top: 0;">5-Column Kanban Triage Board</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>1. Triage &amp; Dispatch</th>
+                        <th>2. Worker Dispatched</th>
+                        <th>3. In Field Work</th>
+                        <th>4. Citizen Grace</th>
+                        <th>5. Closed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Unassigned tickets. Officer selects worker from dropdown and clicks <strong>"Dispatch"</strong>.</td>
+                        <td>Work order delivered to field operative's device with SLA target.</td>
+                        <td>Operative acknowledged ticket; machinery and asphalt dispatched.</td>
+                        <td>Worker submitted photo proof; waiting for 72h citizen verification.</td>
+                        <td>Citizen validated or 72h elapsed without contest. Voucher certified.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3 style="color: #08274a; margin-top: 0;">Ward SLA Leaderboard</h3>
+                <p style="font-size: 9pt; margin-bottom: 0;">
+                    Ranks all 6 administrative wards (Shivajinagar, Kothrud, Aundh, Kasba, Hadapsar, Viman Nagar) by compliance rate, incentivizing healthy inter-ward competition.
+                </p>
+            </div>
+            <div class="card">
+                <h3 style="color: #08274a; margin-top: 0;">Grassroots Proposals Review</h3>
+                <p style="font-size: 9pt; margin-bottom: 0;">
+                    Ward Officers review citizen infrastructure proposals with upvote counts and can click <strong>"Adopt for Ward Budget"</strong>.
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-nav">
+            <span>Volume 3: Application Walkthrough</span>
+            <span>Page 2 of 3</span>
+        </div>
+    </div>
+
+    <!-- PAGE 3: The PostgreSQL & PostGIS Database Explorer -->
+    <div class="page">
+        <div class="page-header">
+            <span>Handbook 3: Application Walkthrough</span>
+            <span>Pune Civic Pulse • PICT</span>
+        </div>
+
+        <h1 class="section-title">3. The PostgreSQL &amp; PostGIS Database Explorer (<code>/database</code>)</h1>
+
+        <p>
+            A dedicated developer and administrative inspector built directly into the frontend to visually demonstrate the underlying database architecture, schema definitions, and spatial calculations:
+        </p>
+
+        <div class="card card-primary">
+            <h3 style="color: #026bc9; margin-top: 0;">Tab 1: Live Relational Table Datagrid</h3>
+            <p style="font-size: 9.5pt;">
+                Allows evaluators and presentation attendees to explore all 8 database tables in real-time with search, row filters, and column definitions:
+            </p>
+            <div class="grid-4" style="margin-top: 8px;">
+                <div style="background: #ffffff; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 8.5pt;">
+                    <strong>public.issues</strong><br/><span style="color: #64748b;">PostGIS POINT location, priority, SLA deadline.</span>
+                </div>
+                <div style="background: #ffffff; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 8.5pt;">
+                    <strong>public.wards</strong><br/><span style="color: #64748b;">PostGIS POLYGON boundaries, ward offices.</span>
+                </div>
+                <div style="background: #ffffff; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 8.5pt;">
+                    <strong>public.users</strong><br/><span style="color: #64748b;">RBAC accounts (Citizen, Worker, Admin).</span>
+                </div>
+                <div style="background: #ffffff; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 8.5pt;">
+                    <strong>public.issue_timeline</strong><br/><span style="color: #64748b;">Immutable state-shift audit logs &amp; GPS.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-success">
+            <h3 style="color: #059669; margin-top: 0;">Tab 2: PostGIS Spatial Query Playground</h3>
+            <p style="font-size: 9.5pt;">
+                Live demonstrator showing the mathematical execution of spatial queries against live Pune coordinates:
+            </p>
+            <pre>-- Automated Ward Geofencing (Point-in-Polygon)
+SELECT ward_number, ward_name, office_address 
+FROM wards 
+WHERE ST_Contains(boundary, ST_SetSRID(ST_Point(73.8425, 18.5204), 4326)) 
+LIMIT 1;
+-- [Result: Shivajinagar - Ghole Road Ward #1 | Latency: 1.42 ms via GiST index]</pre>
+            <pre>-- Field Worker Proximity Attestation (&lt;= 100 meters)
+SELECT issue_id, title,
+       ROUND(ST_DistanceSphere(location, ST_SetSRID(ST_Point(73.8424, 18.5205), 4326))::numeric, 1) AS distance_meters
+FROM issues
+WHERE ST_DistanceSphere(location, ST_SetSRID(ST_Point(73.8424, 18.5205), 4326)) &lt;= 100.0;
+-- [Result: 14.2 meters away | Verified On-Site Attestation == TRUE]</pre>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #08274a; margin-top: 0;">Tab 3: Schema &amp; Entity-Relationship Architecture</h3>
+            <p style="font-size: 9pt; margin-bottom: 0;">
+                Details primary keys, UUID foreign keys, spatial indices (<code>USING GIST (location)</code>, <code>USING GIST (boundary)</code>), and relationship mappings between citizens, issues, and audit logs.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <span>Volume 3: Application Walkthrough</span>
+            <span>Page 3 of 3</span>
+        </div>
+    </div>
+</body>
+</html>

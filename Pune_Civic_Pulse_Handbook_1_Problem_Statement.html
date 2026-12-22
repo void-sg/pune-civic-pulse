@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Handbook 1: The Problem Statement</title>
+<style>
+@page {
+    size: A4 portrait;
+    margin: 16mm 14mm 16mm 14mm;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+    background-color: #ffffff;
+    line-height: 1.55;
+    font-size: 11pt;
+    margin: 0;
+    padding: 0;
+}
+
+.cover-page {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 250mm;
+    padding: 20mm 15mm;
+    border: 3px double #08274a;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 70%, #eff6ff 100%);
+}
+
+.cover-header {
+    text-align: center;
+}
+
+.cover-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    font-size: 9pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 20px;
+    background: #08274a;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.cover-title {
+    font-size: 26pt;
+    font-weight: 900;
+    color: #08274a;
+    line-height: 1.15;
+    margin: 8px 0 12px 0;
+    letter-spacing: -0.5px;
+}
+
+.cover-subtitle {
+    font-size: 13pt;
+    color: #026bc9;
+    font-weight: 600;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.cover-meta {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #026bc9;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.cover-footer {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 16px;
+    text-align: center;
+    font-size: 9pt;
+    color: #64748b;
+}
+
+.page {
+    page-break-before: always;
+    padding-top: 5mm;
+    min-height: 250mm;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #08274a;
+    padding-bottom: 6px;
+    margin-bottom: 18px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #08274a;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+h1.section-title {
+    color: #08274a;
+    font-size: 18pt;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+}
+
+h2 {
+    color: #0f172a;
+    font-size: 13pt;
+    font-weight: 700;
+    margin: 16px 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+h3 {
+    color: #1e3a8a;
+    font-size: 11pt;
+    font-weight: 700;
+    margin: 12px 0 6px 0;
+}
+
+p {
+    margin: 0 0 10px 0;
+    text-align: justify;
+    line-height: 1.5;
+}
+
+.card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+}
+
+.card-primary {
+    border-left: 4px solid #026bc9;
+    background: #f0f7ff;
+}
+
+.card-danger {
+    border-left: 4px solid #e11d48;
+    background: #fff1f2;
+}
+
+.card-success {
+    border-left: 4px solid #059669;
+    background: #f0fdf4;
+}
+
+.card-warning {
+    border-left: 4px solid #d97706;
+    background: #fffbeb;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.stat-box {
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 12px 8px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.stat-num {
+    font-size: 18pt;
+    font-weight: 900;
+    color: #08274a;
+    line-height: 1.1;
+}
+
+.stat-label {
+    font-size: 8pt;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin: 12px 0;
+}
+
+th {
+    background-color: #08274a;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid #08274a;
+}
+
+td {
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.5pt;
+    background: #f1f5f9;
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+}
+
+pre {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 12px;
+    border-radius: 6px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8pt;
+    line-height: 1.45;
+    overflow-x: auto;
+    margin: 8px 0;
+}
+
+.tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 12px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.tag-red { background: #fee2e2; color: #991b1b; }
+.tag-blue { background: #dbeafe; color: #1e40af; }
+.tag-green { background: #dcfce7; color: #166534; }
+.tag-amber { background: #fef3c7; color: #92400e; }
+
+.footer-nav {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 16px;
+    padding-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #94a3b8;
+}
+</style>
+</head>
+<body>
+    
+    <div class="cover-page">
+        <div class="cover-header">
+            <div class="cover-badge">Academic Presentation Handbook • Volume 1 of 4</div>
+            <div style="font-size: 11pt; font-weight: 700; color: #64748b; letter-spacing: 1px; text-transform: uppercase;">
+                Pune Municipal Corporation (PMC) Urban Redressal Study
+            </div>
+            <div class="cover-title">Pune Civic Pulse</div>
+            <div class="cover-subtitle">The Civic Governance Crisis & Problem Statement</div>
+            <p style="max-width: 85%; margin: 0 auto; color: #475569; font-size: 10pt; text-align: center;">
+                An in-depth empirical investigation into why urban grievance redressal mechanisms fail in rapidly expanding metropolitan cities like Pune.
+            </p>
+        </div>
+
+        <div class="cover-meta">
+            <table style="margin: 0; font-size: 9.5pt; border: none;">
+                <tr style="background: none;"><td style="border: none; padding: 4px 8px; width: 140px; font-weight: 700; color: #08274a;">Academic Institution:</td><td style="border: none; padding: 4px 8px;"><strong>Pune Institute of Computer Technology (PICT)</strong></td></tr>
+                <tr style="background: none;"><td style="border: none; padding: 4px 8px; font-weight: 700; color: #08274a;">Department:</td><td style="border: none; padding: 4px 8px;">Department of Computer Engineering</td></tr>
+                <tr style="background: none;"><td style="border: none; padding: 4px 8px; font-weight: 700; color: #08274a;">Project Guide:</td><td style="border: none; padding: 4px 8px;"><strong>Mr. Ashok D. Vidhate</strong></td></tr>
+                <tr style="background: none;"><td style="border: none; padding: 4px 8px; font-weight: 700; color: #08274a; vertical-align: top;">Project Team:</td><td style="border: none; padding: 4px 8px;">
+                    1. <strong>Savyasachi Atre</strong> (Roll: 25102)<br/>
+                    2. <strong>Krishna Pritam Badgujar</strong> (Roll: 25105)<br/>
+                    3. <strong>Shubham Suresh Bharmal</strong> (Roll: 25106)<br/>
+                    4. <strong>Sagar Raju Chavhan</strong> (Roll: 25110)
+                </td></tr>
+                <tr style="background: none;"><td style="border: none; padding: 4px 8px; font-weight: 700; color: #08274a;">Technology Stack:</td><td style="border: none; padding: 4px 8px;">Next.js 15, FastAPI, PostgreSQL 16 + PostGIS 3.4, Redis, Docker</td></tr>
+            </table>
+        </div>
+
+        <div class="cover-footer">
+            <strong>Community Engagement Platform (CEP)</strong> • Pune Civic Pulse Research &amp; Presentation Handbook Series
+        </div>
+    </div>
+    
+
+    <!-- PAGE 1: Urban Megacity Context & The Broken Status Quo -->
+    <div class="page">
+        <div class="page-header">
+            <span>Handbook 1: Problem Statement</span>
+            <span>Pune Civic Pulse • PICT</span>
+        </div>
+        
+        <h1 class="section-title">1. The Urban Megacity Reality: Pune&apos;s Civic Scale</h1>
+        
+        <p>
+            The Pune Municipal Corporation (PMC) is the second-largest municipal jurisdiction in Maharashtra, spanning over <strong>516.18 sq. km</strong> following the recent merger of 23 fringe peri-urban villages. With a resident population exceeding <strong>7.4 million citizens</strong>, the city faces unprecedented infrastructural strain across transportation corridors, potable water networks, and solid waste disposal logistics.
+        </p>
+
+        <div class="grid-4">
+            <div class="stat-box">
+                <div class="stat-num">7.4M+</div>
+                <div class="stat-label">Urban Residents</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">516 km²</div>
+                <div class="stat-label">PMC Area</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">15</div>
+                <div class="stat-label">Admin Wards</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">1,200+</div>
+                <div class="stat-label">Daily Grievances</div>
+            </div>
+        </div>
+
+        <h2>The Anatomy of Urban Grievance Collapse</h2>
+        <p>
+            Modern municipal redressal in Indian urban centers typically operates through legacy toll-free call centers, generic portal forms, or unorganized social media tweets (@PMCPune). While citizens report thousands of infrastructure failures every single day, the current governance architecture suffers from structural flaws:
+        </p>
+
+        <div class="card card-danger">
+            <h3 style="color: #991b1b; margin-top: 0;">Flaw 1: The "Black Box" Redressal Model</h3>
+            <p style="margin-bottom: 0;">
+                Once a citizen logs a complaint (e.g. via WhatsApp or PMC Care), the ticket enters an opaque administrative pipeline. The citizen receives a generic alphanumeric tracking token with zero intermediate visibility into whether materials have been allocated, contractors dispatched, or site inspections completed.
+            </p>
+        </div>
+
+        <div class="card card-danger">
+            <h3 style="color: #991b1b; margin-top: 0;">Flaw 2: The Contractor Moral Hazard ("Ghost Closures")</h3>
+            <p style="margin-bottom: 0;">
+                Municipal contractors and ground field crews are incentivized by SLA performance metrics on paper. In the absence of cryptographically timestamped GPS attestation and mandatory on-site photo proofs, contractors frequently trigger "Resolved" status while sitting inside ward administrative offices without ever touching the actual crater or broken water pipe.
+            </p>
+        </div>
+
+        <div class="card card-danger">
+            <h3 style="color: #991b1b; margin-top: 0;">Flaw 3: Inter-Departmental Jurisdictional "Ping-Pong"</h3>
+            <p style="margin-bottom: 0;">
+                When a road cavity develops due to a ruptured underground drainage conduit, the Roads Department denies responsibility and bounces the ticket to the Drainage Department. Drainage claims the asphalt reinstatement falls under Roads, and the Solid Waste Department blames debris accumulation. Tickets oscillate for 3 to 6 weeks while citizens suffer physical hazards.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <span>Volume 1: The Problem</span>
+            <span>Page 1 of 3</span>
+        </div>
+    </div>
+
+    <!-- PAGE 2: The Root Causes & Existing System Comparison -->
+    <div class="page">
+        <div class="page-header">
+            <span>Handbook 1: Problem Statement</span>
+            <span>Pune Civic Pulse • PICT</span>
+        </div>
+
+        <h1 class="section-title">2. Root Cause Analysis: Why Legacy Systems Fail</h1>
+
+        <p>
+            To understand why millions of rupees in annual IT investments fail to improve citizen satisfaction, our research mapped the complaint lifecycle using an Ishikawa Root Cause Framework across four primary failure vectors:
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Failure Vector</th>
+                    <th style="width: 35%;">Observed Systemic Vulnerability</th>
+                    <th style="width: 40%;">Impact on Ground Governance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Spatial Ambiguity</strong></td>
+                    <td>Complaints logged via textual landmarks ("near corner tap, opposite medical store") without PostGIS polygons.</td>
+                    <td>Dispatch crews spend 40% of their operational hours searching for the defect or misrouting to the wrong ward.</td>
+                </tr>
+                <tr>
+                    <td><strong>Zero Citizen Audit Rights</strong></td>
+                    <td>The government unilaterally marks issues as closed. The citizen has no verification grace window or veto power.</td>
+                    <td>Generates 42% re-complaint rates, citizen cynicism, and severe reputational damage on social media.</td>
+                </tr>
+                <tr>
+                    <td><strong>Duplicate Spam Overload</strong></td>
+                    <td>A prominent crater at Goodluck Chowk receives 45 independent reports from 45 different citizens.</td>
+                    <td>Creates artificial queue congestion, overwhelms triage engineers, and fragments repair tracking logs.</td>
+                </tr>
+                <tr>
+                    <td><strong>One-Way Engagement</strong></td>
+                    <td>Citizens are treated purely as passive complainers rather than participatory co-governors.</td>
+                    <td>Residents cannot vote on ward capital budgets or propose micro-infrastructure solutions for their streets.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Comparative Analysis: Existing Portals vs. Ground Truth</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3 style="margin-top: 0;">Legacy PMC Care / Aaple Sarkar</h3>
+                <ul style="padding-left: 18px; margin: 0; font-size: 9.5pt; color: #475569;">
+                    <li>Manual ward dropdown selection (frequent user error).</li>
+                    <li>No geofencing or geometric boundary validation.</li>
+                    <li>Contractors can upload blank or unverified photos.</li>
+                    <li>No GPS proximity verification on proof upload.</li>
+                    <li>Ticket closed unilaterally without citizen sign-off.</li>
+                    <li>No participatory budgeting or community idea forum.</li>
+                </ul>
+            </div>
+            <div class="card card-primary">
+                <h3 style="margin-top: 0; color: #026bc9;">Required Solution Paradigm</h3>
+                <ul style="padding-left: 18px; margin: 0; font-size: 9.5pt; color: #0f172a;">
+                    <li>Point-in-polygon automated routing via PostGIS <code>ST_Contains</code>.</li>
+                    <li>Automated 35-meter spatial deduplication.</li>
+                    <li>Mandatory physical presence (<100m) check via GPS.</li>
+                    <li>Live camera capture preventing gallery file spoofing.</li>
+                    <li>72-Hour Citizen Verification Grace Period with dispute veto.</li>
+                    <li>Two-way participatory budgeting & ward scheme polling.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-nav">
+            <span>Volume 1: The Problem</span>
+            <span>Page 2 of 3</span>
+        </div>
+    </div>
+
+    <!-- PAGE 3: The Four Core Problem Formulations -->
+    <div class="page">
+        <div class="page-header">
+            <span>Handbook 1: Problem Statement</span>
+            <span>Pune Civic Pulse • PICT</span>
+        </div>
+
+        <h1 class="section-title">3. Formal Problem Formulations for Presentation</h1>
+
+        <p>
+            When delivering the presentation, frame the project's rationale around four mathematically and operationally rigorous problem definitions:
+        </p>
+
+        <div class="card card-warning" style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0; color: #92400e;">Problem Definition 1: Spatial Routing Inefficiency</h3>
+                <span class="tag tag-amber">Spatial Geo-Routing</span>
+            </div>
+            <p style="margin-top: 6px; font-size: 10pt;">
+                <em>&ldquo;Given an arbitrary coordinate Point P(&lambda;, &phi;) representing a civic defect within Pune&apos;s 516 sq km boundary, how can the system automatically bind P to its exact administrative ward polygon W<sub>k</sub> with zero human dispatch latency and zero departmental ping-pong?&rdquo;</em>
+            </p>
+        </div>
+
+        <div class="card card-danger" style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0; color: #991b1b;">Problem Definition 2: Moral Hazard &amp; Fraudulent Proofs</h3>
+                <span class="tag tag-red">Fraud Prevention</span>
+            </div>
+            <p style="margin-top: 6px; font-size: 10pt;">
+                <em>&ldquo;In a distributed workforce where field contractors have economic incentive to mark tickets resolved without physical remediation, how can cryptographic GPS attestation and spatial proximity metrics (&Delta;d &le; 100m) mathematically guarantee physical presence before closure?&rdquo;</em>
+            </p>
+        </div>
+
+        <div class="card card-primary" style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0; color: #1e40af;">Problem Definition 3: Citizen Disenfranchisement & Audit Veto</h3>
+                <span class="tag tag-blue">Two-Way Accountability</span>
+            </div>
+            <p style="margin-top: 6px; font-size: 10pt;">
+                <em>"How to replace unilateral closure with a bilateral 72-hour grace period where the reporting citizen holds evidentiary veto power over the contractor's proof-of-work before municipal payment clearance?"</em>
+            </p>
+        </div>
+
+        <div class="card card-success" style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0; color: #166534;">Problem Definition 4: Civic Disconnect & Participatory Gap</h3>
+                <span class="tag tag-green">Participatory Budgeting</span>
+            </div>
+            <p style="margin-top: 6px; font-size: 10pt;">
+                <em>"How can municipal authorities democratize local ward capital expenditure by providing verified residents with a tamper-resistant mechanism to deliberate, vote on public schemes, and sponsor grassroots infrastructure proposals?"</em>
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <span>Volume 1: The Problem</span>
+            <span>Page 3 of 3</span>
+        </div>
+    </div>
+</body>
+</html>

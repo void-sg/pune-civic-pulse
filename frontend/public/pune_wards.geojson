@@ -1,0 +1,137 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "ward_number": 1,
+        "ward_name": "Shivajinagar - Ghole Road",
+        "office_address": "PMC Ward Office, Ghole Road, Shivajinagar, Pune 411005",
+        "contact_phone": "+91 20 2553 1234",
+        "officer_in_charge": "Suresh Deshmukh (Ward Officer)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.8300, 18.5200],
+            [73.8600, 18.5200],
+            [73.8650, 18.5450],
+            [73.8350, 18.5450],
+            [73.8300, 18.5200]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ward_number": 2,
+        "ward_name": "Kothrud - Bavdhan",
+        "office_address": "PMC Ward Office, Near Karve Statue, Kothrud, Pune 411038",
+        "contact_phone": "+91 20 2544 5678",
+        "officer_in_charge": "Meena Kulkarni (Ward Officer)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.7800, 18.4900],
+            [73.8300, 18.4900],
+            [73.8300, 18.5200],
+            [73.7800, 18.5200],
+            [73.7800, 18.4900]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ward_number": 3,
+        "ward_name": "Kasba Peth - Vishrambaug Wada",
+        "office_address": "PMC Heritage Ward Office, Shanipar, Kasba Peth, Pune 411011",
+        "contact_phone": "+91 20 2445 9012",
+        "officer_in_charge": "Anil Patil (Ward Officer)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.8350, 18.5000],
+            [73.8750, 18.5000],
+            [73.8750, 18.5200],
+            [73.8350, 18.5200],
+            [73.8350, 18.5000]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ward_number": 4,
+        "ward_name": "Aundh - Baner",
+        "office_address": "PMC Ward Office, ITI Road, Aundh, Pune 411007",
+        "contact_phone": "+91 20 2588 3456",
+        "officer_in_charge": "Pooja Jadhav (Ward Officer)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.7750, 18.5400],
+            [73.8300, 18.5400],
+            [73.8300, 18.5850],
+            [73.7750, 18.5850],
+            [73.7750, 18.5400]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ward_number": 5,
+        "ward_name": "Viman Nagar - Nagar Road",
+        "office_address": "PMC Ward Office, Wadgaon Sheri Road, Pune 411014",
+        "contact_phone": "+91 20 2663 7890",
+        "officer_in_charge": "Rajesh Shinde (Ward Officer)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.8800, 18.5450],
+            [73.9450, 18.5450],
+            [73.9450, 18.5900],
+            [73.8800, 18.5900],
+            [73.8800, 18.5450]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ward_number": 6,
+        "ward_name": "Hadapsar - Mundhwa",
+        "office_address": "PMC Ward Office, Gadital, Hadapsar, Pune 411028",
+        "contact_phone": "+91 20 2687 2345",
+        "officer_in_charge": "Vikas Gaikwad (Ward Officer)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.8800, 18.4900],
+            [73.9500, 18.4900],
+            [73.9500, 18.5450],
+            [73.8800, 18.5450],
+            [73.8800, 18.4900]
+          ]
+        ]
+      }
+    }
+  ]
+}

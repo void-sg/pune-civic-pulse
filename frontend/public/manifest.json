@@ -1,0 +1,21 @@
+{
+  "name": "Pune Civic Pulse",
+  "short_name": "CivicPulse",
+  "description": "Two-Way Civic Engagement and Governance Platform for Pune",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08274a",
+  "theme_color": "#0355a3",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

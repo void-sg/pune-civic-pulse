@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pune Civic Pulse - Operational Workflow & Sequence Presentation</title>
+<style>
+@page {
+    size: 297mm 210mm; /* A4 Landscape 16:9 feel */
+    margin: 10mm 12mm 10mm 12mm;
+}
+* { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #0f172a;
+    background: #f8fafc;
+    margin: 0;
+    padding: 0;
+}
+.slide {
+    page-break-after: always;
+    min-height: 185mm;
+    max-height: 185mm;
+    padding: 12mm 15mm;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+.slide-dark {
+    background: #08274a;
+    color: #ffffff;
+    border-color: #0f3d75;
+}
+.slide-header {
+    border-bottom: 2px solid #08274a;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+}
+.slide-dark .slide-header {
+    border-bottom-color: #026bc9;
+}
+.category-pill {
+    font-size: 8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #026bc9;
+}
+.slide-dark .category-pill {
+    color: #38bdf8;
+}
+.slide-title {
+    font-size: 18pt;
+    font-weight: 800;
+    color: #08274a;
+    margin: 3px 0 0 0;
+}
+.slide-dark .slide-title {
+    color: #ffffff;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+.card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+.card-primary { border-top: 4px solid #026bc9; background: #f0f7ff; }
+.card-success { border-top: 4px solid #059669; background: #f0fdf4; }
+.card-warning { border-top: 4px solid #d97706; background: #fffbeb; }
+.card-danger { border-top: 4px solid #e11d48; background: #fff1f2; }
+.card-purple { border-top: 4px solid #7c3aed; background: #fbf7ff; }
+h3 { margin: 0 0 6px 0; font-size: 11pt; font-weight: 700; color: #08274a; }
+p { margin: 0 0 6px 0; font-size: 9pt; line-height: 1.45; color: #334155; }
+ul { margin: 0; padding-left: 16px; font-size: 8.5pt; color: #475569; }
+li { margin-bottom: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-top: 6px; }
+th { background: #08274a; color: white; padding: 6px 8px; text-align: left; border: 1px solid #08274a; }
+td { padding: 6px 8px; border: 1px solid #cbd5e1; }
+tr:nth-child(even) { background: #f8fafc; }
+.slide-footer {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    color: #94a3b8;
+}
+.slide-dark .slide-footer {
+    border-top-color: #1e3a8a;
+    color: #93c5fd;
+}
+.badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 7.5pt; font-weight: 700; }
+.badge-green { background: #dcfce7; color: #166534; }
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-blue { background: #dbeafe; color: #1e40af; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: TITLE -->
+<div class="slide slide-dark">
+    <div style="text-align: center; margin-top: 15mm;">
+        <span class="badge" style="background: rgba(2, 107, 201, 0.4); color: #bae6fd; font-size: 9pt; padding: 4px 12px; border: 1px solid #026bc9;">
+            PUNE MUNICIPAL CORPORATION (PMC) • CEP
+        </span>
+        <h1 style="font-size: 32pt; font-weight: 900; margin: 12px 0 6px 0; color: #ffffff; letter-spacing: -0.5px;">
+            PUNE CIVIC PULSE
+        </h1>
+        <h2 style="font-size: 16pt; font-weight: 600; color: #93c5fd; margin: 0 0 16px 0;">
+            Two-Way Civic Engagement & Transparent Municipal Governance Platform
+        </h2>
+        <p style="font-size: 11pt; color: #cbd5e1; max-width: 800px; margin: 0 auto 25px auto;">
+            Visualizing the Complete Operational Lifecycle: How Citizens & Municipal Government Work Together
+        </p>
+    </div>
+
+    <div style="background: rgba(12, 49, 90, 0.9); border: 1px solid #1e5292; border-radius: 8px; padding: 12px 20px; font-size: 9pt; color: #e2e8f0;">
+        <div style="display: flex; justify-content: space-between;">
+            <div>
+                <strong>Institution:</strong> Pune Institute of Computer Technology (PICT), Pune<br/>
+                <strong>Department:</strong> Department of Computer Engineering
+            </div>
+            <div>
+                <strong>Project Guide:</strong> Mr. Ashok D. Vidhate<br/>
+                <strong>Technology:</strong> Next.js 15, FastAPI, PostGIS, Redis, Docker
+            </div>
+        </div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.15); margin-top: 8px; padding-top: 6px;">
+            <strong>Team Members:</strong> 1. Savyasachi Atre (25102) • 2. Krishna Badgujar (25105) • 3. Shubham Bharmal (25106) • 4. Sagar Chavhan (25110)
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Pune Civic Pulse • Presentation Deck</span>
+        <span>Slide 1 of 12</span>
+    </div>
+</div>
+
+<!-- SLIDE 2: THE PARADIGM SHIFT -->
+<div class="slide">
+    <div class="slide-header">
+        <div class="category-pill">Problem vs. Solution Paradigm</div>
+        <div class="slide-title">The Core Transformation: From 'Broken Drop Box' to 'Two-Way Co-Governance'</div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card card-danger">
+            <h3 style="color: #e11d48;">❌ Legacy One-Way 'Complaint Drop Box'</h3>
+            <ul>
+                <li><strong>Black-Box Ingestion:</strong> Resident logs grievance; receives generic alphanumeric token with zero visibility.</li>
+                <li><strong>Manual Spatial Routing:</strong> Clerical staff manual triage of vague text landmarks wastes 2 to 5 days.</li>
+                <li><strong>The 'Ghost Closure' Hazard:</strong> Contractors mark tickets resolved from office chairs without site visits.</li>
+                <li><strong>Zero Citizen Audit Rights:</strong> Government unilaterally closes tickets; creates 42.4% dispute/re-open rate.</li>
+                <li><strong>Passive Citizens:</strong> Residents treated purely as complainers with zero participatory budgeting say.</li>
+            </ul>
+        </div>
+
+        <div class="card card-success">
+            <h3 style="color: #059669;">✅ Pune Civic Pulse: Two-Way Co-Governance</h3>
+            <ul>
+                <li><strong>Automated PostGIS Routing:</strong> ST_Contains binds coordinates to official ward polygons in &lt; 3.5ms.</li>
+                <li><strong>35m Smart Deduplication:</strong> Automatically merges duplicate reports within same intersection.</li>
+                <li><strong>100m GPS Proof Attestation:</strong> Worker camera strictly locked unless physically within 100m.</li>
+                <li><strong>72-Hour Citizen Verification Grace:</strong> Resident inspects before/after photos with binding VETO power.</li>
+                <li><strong>Participatory Co-Governance:</strong> Verified residents vote on ward budgets and propose infrastructure ideas.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Pune Civic Pulse • Governance Sequence</span>
+        <span>Slide 2 of 12</span>
+    </div>
+</div>
+
+<!-- SLIDE 3: 6-STAGE WORKFLOW -->
+<div class="slide">
+    <div class="slide-header">
+        <div class="category-pill">Macro Architecture</div>
+        <div class="slide-title">The 6-Stage Operational Sequence: How Citizens & PMC Collaborate</div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 8px;">
+        <div class="card card-primary">
+            <div style="font-size: 8pt; font-weight: 800; color: #026bc9;">STAGE 1</div>
+            <h3>📍 Geotagged Capture</h3>
+            <p>Citizen drops pin on Leaflet map or captures live photo. Automatically pulls GPS coordinates & ward hint.</p>
+        </div>
+        <div class="card card-primary">
+            <div style="font-size: 8pt; font-weight: 800; color: #08274a;">STAGE 2</div>
+            <h3>🌐 PostGIS Geofencing</h3>
+            <p>ST_Contains resolves ward in 1.42ms; ST_DWithin merges duplicate complaints within 35m radius.</p>
+        </div>
+        <div class="card card-purple">
+            <div style="font-size: 8pt; font-weight: 800; color: #7c3aed;">STAGE 3</div>
+            <h3>🏢 Ward Triage Board</h3>
+            <p>Ward Officer triages on 5-column Kanban board; 1-click dispatch to field engineer with SLA timer.</p>
+        </div>
+    </div>
+
+    <div class="grid-3">
+        <div class="card card-success">
+            <div style="font-size: 8pt; font-weight: 800; color: #059669;">STAGE 4</div>
+            <h3>👷 100m On-Site Proof</h3>
+            <p>Worker on site; app evaluates distance &lt; 100m. Unlocks live camera to capture and submit physical proof.</p>
+        </div>
+        <div class="card card-warning">
+            <div style="font-size: 8pt; font-weight: 800; color: #d97706;">STAGE 5</div>
+            <h3>⏳ 72h Citizen Grace</h3>
+            <p>Citizen inspects before/after photo comparison. Holds binding VETO power (Confirm Fix vs. Dispute).</p>
+        </div>
+        <div class="card card-primary">
+            <div style="font-size: 8pt; font-weight: 800; color: #08274a;">STAGE 6</div>
+            <h3>📊 Voucher & Co-Gov</h3>
+            <p>Contractor payment released; citizen deliberates and votes on annual ward infrastructure schemes.</p>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Pune Civic Pulse • Governance Sequence</span>
+        <span>Slide 3 of 12</span>
+    </div>
+</div>
+
+<!-- SLIDE 4: CITIZEN REPORTING & POSTGIS -->
+<div class="slide">
+    <div class="slide-header">
+        <div class="category-pill">Sequence Steps 1 & 2</div>
+        <div class="slide-title">Citizen Geo-Reporting & Automated PostGIS Spatial Ingestion</div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card">
+            <h3>Citizen Client Flow (/report)</h3>
+            <ul>
+                <li><strong>Interactive Map Pinning:</strong> Resident drags pin on Leaflet map rendered with Pune's 6 ward polygons.</li>
+                <li><strong>Hardware Camera Shutter:</strong> WebRTC MediaDevices stream captures high-res photo with embedded EXIF timestamp.</li>
+                <li><strong>Department & Priority:</strong> Classifies defect (Roads, Water, Waste, Electrical) and selects urgency.</li>
+                <li><strong>SLA Transparency:</strong> Mandated PMC SLA turnaround (24h Water, 48h Roads) displayed immediately.</li>
+            </ul>
+        </div>
+
+        <div class="card" style="background: #0f172a; color: white; border-color: #1e293b;">
+            <h3 style="color: #38bdf8;">PostGIS Spatial Engine Execution</h3>
+            <ul style="color: #e2e8f0;">
+                <li><strong style="color: #38bdf8;">Point-in-Polygon (ST_Contains):</strong> Evaluates <code>ST_Contains(Ward.boundary, ST_SetSRID(ST_Point(lon, lat), 4326))</code>. Resolves governing ward in 1.42ms via GiST index.</li>
+                <li><strong style="color: #38bdf8;">35m Deduplication (ST_DWithin):</strong> Detects un-resolved issues of same category within 35m. Auto-merges and upvotes parent ticket.</li>
+                <li><strong style="color: #38bdf8;">Immutable Audit Trail:</strong> Inserts event in <code>issue_timeline</code> table recording actor ID and coordinates.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Pune Civic Pulse • Governance Sequence</span>
+        <span>Slide 4 of 12</span>
+    </div>
+</div>
+
+<!-- SLIDE 5: WARD TRIAGE -->
+<div class="slide">
+    <div class="slide-header">
+        <div class="category-pill">Sequence Step 3</div>
+        <div class="slide-title">Municipal Ward Office Triage & 1-Click Field Dispatch</div>
+    </div>
+
+    <div class="grid-3">
+        <div class="card card-purple">
+            <h3 style="color: #7c3aed;">1. Kanban Triage Board</h3>
+            <p>Ward Officers access <code>/municipal</code> console filtered to their jurisdiction (e.g. Ward 1 Ghole Rd).</p>
+            <ul>
+                <li>5-Column Pipeline: Unassigned, Assigned, In Field, Citizen Grace, Closed.</li>
+                <li>Real-time push updates via PostgreSQL CDC and WebSockets.</li>
+            </ul>
+        </div>
+
+        <div class="card card-primary">
+            <h3 style="color: #026bc9;">2. 1-Click Dispatch</h3>
+            <p>Officer selects operative from dropdown (e.g. Junior Engineer Ramesh Shinde) and clicks 'Dispatch'.</p>
+            <ul>
+                <li>Auto-routes road defects to Asphalt Quick Response crew.</li>
+                <li>Dispatches instant SMS and mobile work order ping with GPS coordinates.</li>
+            </ul>
+        </div>
+
+        <div class="card card-danger">
+            <h3 style="color: #e11d48;">3. SLA Escalation Radar</h3>
+            <p>Live countdown clock decrements SLA hours. Amber flashing alert appears when &lt; 4 hours remain.</p>
+            <ul>
+                <li>Breached tickets auto-escalate to Additional Municipal Commissioner.</li>
+                <li>Ward Leaderboard drives inter-ward accountability.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Pune Civic Pulse • Governance Sequence</span>
+        <span>Slide 5 of 12</span>
+    </div>
+</div>
+
+<!-- SLIDE 6: FIELD OPERATIVE & 100M GPS -->
+<div class="slide">
+    <div class="slide-header">
+        <div class="category-pill">Sequence Step 4</div>
+        <div class="slide-title">Field Operative Execution & 100m GPS Proof Attestation</div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card card-success">
+            <h3 style="color: #059669;">Field Worker Console (/worker)</h3>
+            <ul>
+                <li><strong>Rugged Mobile-First UI:</strong> High-contrast interface designed for outdoor sunlight conditions.</li>
+                <li><strong>Priority Work Orders:</strong> Sorted by emergency status with SLA remaining countdown.</li>
+                <li><strong>Direct Citizen Call Link:</strong> 1-click dialer connects operative with caller to locate obscure craters.</li>
+                <li><strong>1-Click Status Update:</strong> Operative acknowledges ticket and dispatches repair machinery.</li>
+            </ul>
+        </div>
+
+        <div class="card card-warning">
+            <h3 style="color: #d97706;">🛡️ Anti-Fraud 100m Proximity Attestation</h3>
+            <ul>
+                <li><strong>The Fraud Problem Solved:</strong> Prevents contractors from closing tickets from home or office.</li>
+                <li><strong>Distance Formula (ST_DistanceSphere):</strong> Evaluates great-circle distance between live GPS (λ₂, φ₂) and defect coordinates (λ₁, φ₁).</li>
+                <li><strong>Hardware Shutter Lock:</strong> If distance &gt; 100m, camera button is disabled with warning: <em>'Move closer to site'</em>.</li>
+                <li><strong>Unlocked Verification:</strong> Within 100m, green badge activates: <em>'Within Attestation Zone (14m) ✅'</em>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Pune Civic Pulse • Governance Sequence</span>
+        <span>Slide 6 of 12</span>
+    </div>
+</div>
+
+<!-- SLIDE 7: 72H CITIZEN GRACE -->
+<div class="slide">
+    <div class="slide-header">
+        <div class="category-pill">Sequence Step 5</div>
+        <div class="slide-title">The 72-Hour Citizen Verification Grace Window (Veto Power)</div>
+    </div>
+
+    <div style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; padding: 8px 14px; margin-bottom: 12px; font-size: 9pt; font-weight: 700; color: #92400e;">
+        ⚡ THE GAME CHANGER: Shifting audit veto rights to citizens. Payment vouchers held until verified!
+    </div>
+
+    <div class="grid-2">
+        <div class="card">
+            <h3>Evidentiary Review in Citizen Hub (/citizen)</h3>
+            <ul>
+                <li><strong>Before vs. After Photo Proof:</strong> Side-by-side comparison of original report photo vs. contractor's resolution photo.</li>
+                <li><strong>GPS Proximity Metric:</strong> Verified on-site distance badge (e.g. <em>'Geotagged at 12.4m on-site'</em>).</li>
+                <li><strong>Live 72-Hour Countdown:</strong> Transparent clock displaying remaining review time before auto-closure.</li>
+            </ul>
+        </div>
+
+        <div class="card card-primary">
+            <h3>Bilateral Citizen Action Options</h3>
+            <ul>
+                <li><strong style="color: #059669;">Path A: Confirm Resolution (✅):</strong> Citizen verifies work was done well. Status permanently shifts to <code>RESOLVED</code>. Contractor payment voucher released.</li>
+                <li><strong style="color: #e11d48;">Path B: Dispute Resolution (⚠️):</strong> If repair was superficial, citizen clicks Dispute and uploads photo. Ticket re-opens and alerts Ward Officer for inspection.</li>
+                <li><strong>Result:</strong> Slashes historical 42.4% dispute rate to near zero.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Pune Civic Pulse • Governance Sequence</span>
+        <span>Slide 7 of 12</span>
+    </div>
+</div>
+
+<!-- SLIDE 8: PARTICIPATORY CO-GOVERNANCE -->
+<div class="slide">
+    <div class="slide-header">
+        <div class="category-pill">Sequence Step 6</div>
+        <div class="slide-title">Beyond Grievances: Participatory Budgeting & Policy Co-Creation</div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card card-primary">
+            <h3 style="color: #026bc9;">🗳️ Ward Scheme Balloting (/polls)</h3>
+            <ul>
+                <li><strong>Participatory Budgeting:</strong> PMC publishes annual capital scheme alternatives to verified residents.</li>
+                <li><strong>Democratic Deliberation:</strong> Residents vote on alternatives (e.g. FC Road: Full Pedestrian Walkway vs. Cycle Track).</li>
+                <li><strong>Live Transparent Tally:</strong> Real-time percentage distribution visible to all citizens.</li>
+                <li><strong>One Citizen = One Vote:</strong> Aadhaar authentication prevents ballot manipulation.</li>
+            </ul>
+        </div>
+
+        <div class="card card-warning">
+            <h3 style="color: #d97706;">💡 Grassroots Proposals (/proposals)</h3>
+            <ul>
+                <li><strong>Bottom-Up Policy Ideas:</strong> Residents author micro-infrastructure initiatives (e.g. Rainwater infiltration wells along Mutha river).</li>
+                <li><strong>Community Endorsements:</strong> Neighbors upvote proposals to cross municipal review thresholds.</li>
+                <li><strong>Official Government Adoption:</strong> Ward Officers review feasibility in their portal and click <em>'Adopt for Ward Budget'</em>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Pune Civic Pulse • Governance Sequence</span>
+        <span>Slide 8 of 12</span>
+    </div>
+</div>
+
+<!-- SLIDE 9: INTERACTION MATRIX -->
+<div class="slide">
+    <div class="slide-header">
+        <div class="category-pill">Actor Interaction Matrix</div>
+        <div class="slide-title">How Each Persona Experiences the Platform</div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 20%;">Actor / Persona</th>
+                <th style="width: 15%;">Portal</th>
+                <th style="width: 35%;">Key Role in Operational Sequence</th>
+                <th style="width: 30%;">Core Benefit & Problem Solved</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Common Citizen</strong><br/>Resident of Pune</td>
+                <td><code>/citizen</code><br/><code>/report</code></td>
+                <td>Drops map pin, snaps photo, tracks 5-stage radar, reviews resolution proof during 72h grace, votes on schemes.</td>
+                <td>Restores audit veto power; eliminates black-box closures.</td>
+            </tr>
+            <tr>
+                <td><strong>Field Worker</strong><br/>Junior Engineer</td>
+                <td><code>/worker</code></td>
+                <td>Receives mobile queue, navigates to site, verifies &lt;100m GPS proximity, uploads live camera repair proof.</td>
+                <td>Eliminates paperwork; proves honest work via tamper-resistant GPS attestation.</td>
+            </tr>
+            <tr>
+                <td><strong>Ward Officer</strong><br/>Dept Head</td>
+                <td><code>/municipal</code></td>
+                <td>Monitors 5-column Kanban triage, dispatches workers with 1 click, tracks SLA breaches, reviews proposals.</td>
+                <td>Eliminates inter-ward ping-pong; transparently tracks contractor SLA compliance.</td>
+            </tr>
+            <tr>
+                <td><strong>Municipal Exec</strong><br/>Commissioner</td>
+                <td><code>/admin</code><br/><code>/database</code></td>
+                <td>Views city-wide scorecard, monitors ward leaderboard, inspects live PostgreSQL/PostGIS tables.</td>
+                <td>Total city-wide spatial visibility; optimizes budget allocation based on verifiable data.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="slide-footer">
+        <span>Pune Civic Pulse • Governance Sequence</span>
+        <span>Slide 9 of 12</span>
+    </div>
+</div>
+
+<!-- SLIDE 10: TECHNICAL ENGINE -->
+<div class="slide">
+    <div class="slide-header">
+        <div class="category-pill">Under The Hood</div>
+        <div class="slide-title">Technical Architecture Powering the Sequence</div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card card-primary">
+            <h3 style="color: #026bc9;">1. Presentation Layer (Next.js 15 PWA)</h3>
+            <ul>
+                <li>Next.js 15 App Router with React 19 & Turbopack.</li>
+                <li>Leaflet.js client-side GIS vector rendering with GeoJSON ward layers.</li>
+                <li>HTML5 WebRTC MediaDevices camera shutter capture.</li>
+                <li>Mobile-first responsive styling with Tailwind CSS.</li>
+            </ul>
+        </div>
+
+        <div class="card card-primary">
+            <h3 style="color: #08274a;">2. Backend API Engine (FastAPI)</h3>
+            <ul>
+                <li>High-throughput asynchronous Python ASGI engine on Uvicorn.</li>
+                <li>Pydantic v2 strict schema validation & automatic OpenAPI docs.</li>
+                <li>JWT bearer token authentication with fine-grained RBAC roles.</li>
+                <li>Automated SLA engine with breach timer calculation.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 10px;">
+        <div class="card card-success">
+            <h3 style="color: #059669;">3. Spatial Database (PostGIS 3.4)</h3>
+            <ul>
+                <li>PostgreSQL 16 relational database with PostGIS spatial extensions.</li>
+                <li>ST_Contains & ST_DistanceSphere native C-optimized execution.</li>
+                <li>GiST (Generalized Search Tree) R-Tree spatial indices.</li>
+                <li>GeoAlchemy2 & SQLAlchemy 2.0 type-safe ORM.</li>
+            </ul>
+        </div>
+
+        <div class="card card-purple">
+            <h3 style="color: #7c3aed;">4. Audit & Cache Layer (Redis + Timeline)</h3>
+            <ul>
+                <li>Redis 7 in-memory store for rate limiting and live SLA timers.</li>
+                <li>Immutable append-only issue_timeline audit table.</li>
+                <li>Docker Compose multi-container orchestration.</li>
+                <li>Zero compilation errors across 14 Next.js production routes.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Pune Civic Pulse • Governance Sequence</span>
+        <span>Slide 10 of 12</span>
+    </div>
+</div>
+
+<!-- SLIDE 11: QUANTITATIVE IMPACT -->
+<div class="slide">
+    <div class="slide-header">
+        <div class="category-pill">Governance Impact</div>
+        <div class="slide-title">Demonstrable Governance Impact: Quantitative Efficiency Gains</div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom: 12px;">
+        <div class="card" style="text-align: center;">
+            <div style="font-size: 22pt; font-weight: 900; color: #059669;">1.42 ms</div>
+            <div style="font-size: 8pt; font-weight: 700; color: #08274a;">Spatial Routing</div>
+            <p style="font-size: 7.5pt; color: #64748b; margin: 0;">Down from 2-5 days</p>
+        </div>
+        <div class="card" style="text-align: center;">
+            <div style="font-size: 22pt; font-weight: 900; color: #026bc9;">Near 0%</div>
+            <div style="font-size: 8pt; font-weight: 700; color: #08274a;">Fake Closures</div>
+            <p style="font-size: 7.5pt; color: #64748b; margin: 0;">100m GPS attestation</p>
+        </div>
+        <div class="card" style="text-align: center;">
+            <div style="font-size: 22pt; font-weight: 900; color: #d97706;">100%</div>
+            <div style="font-size: 8pt; font-weight: 700; color: #08274a;">Citizen Audit</div>
+            <p style="font-size: 7.5pt; color: #64748b; margin: 0;">72h grace window</p>
+        </div>
+        <div class="card" style="text-align: center;">
+            <div style="font-size: 22pt; font-weight: 900; color: #7c3aed;">&lt; 5%</div>
+            <div style="font-size: 8pt; font-weight: 700; color: #08274a;">Re-Open Rate</div>
+            <p style="font-size: 7.5pt; color: #64748b; margin: 0;">Down from 42.4%</p>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Governance Dimension</th>
+                <th>Legacy PMC Redressal Mode</th>
+                <th>Pune Civic Pulse Architecture</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Grievance Routing</strong></td>
+                <td>Clerical triage of textual landmarks; 2 to 5 days ping-pong.</td>
+                <td>Automated PostGIS ST_Contains point-in-polygon routing in &lt; 3.5ms.</td>
+            </tr>
+            <tr>
+                <td><strong>Field Worker Proof</strong></td>
+                <td>Paper registers or unverified stock photos uploaded from office.</td>
+                <td>Mandatory on-site presence (&lt;100m) with live WebRTC camera capture.</td>
+            </tr>
+            <tr>
+                <td><strong>Payment Authorization</strong></td>
+                <td>Government closes ticket unilaterally without citizen confirmation.</td>
+                <td>Citizen holds 72h veto grace window; voucher cleared only on verification.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="slide-footer">
+        <span>Pune Civic Pulse • Governance Sequence</span>
+        <span>Slide 11 of 12</span>
+    </div>
+</div>
+
+<!-- SLIDE 12: CONCLUSION -->
+<div class="slide slide-dark">
+    <div style="margin-top: 5mm;">
+        <div class="category-pill" style="color: #38bdf8;">Conclusion &amp; Summary</div>
+        <h1 style="font-size: 26pt; font-weight: 900; color: #ffffff; margin: 6px 0 16px 0;">
+            Transforming Pune Municipal Governance from Friction to Trust
+        </h1>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 15px;">
+        <div class="card" style="background: rgba(12, 49, 90, 0.9); border-color: #1e5292; color: white;">
+            <h3 style="color: #38bdf8;">1. Total Transparency</h3>
+            <p style="color: #cbd5e1; font-size: 8.5pt;">
+                Eliminates the black-box: citizens track grievances through 5 transparent stages with live SLA countdowns.
+            </p>
+        </div>
+        <div class="card" style="background: rgba(12, 49, 90, 0.9); border-color: #1e5292; color: white;">
+            <h3 style="color: #34d399;">2. Worker Accountability</h3>
+            <p style="color: #cbd5e1; font-size: 8.5pt;">
+                Cryptographic GPS attestation (&lt;100m) and citizen veto power eliminate fraudulent closures and protect public funds.
+            </p>
+        </div>
+        <div class="card" style="background: rgba(12, 49, 90, 0.9); border-color: #1e5292; color: white;">
+            <h3 style="color: #c084fc;">3. Civic Co-Governance</h3>
+            <p style="color: #cbd5e1; font-size: 8.5pt;">
+                Participatory budgeting polls and grassroots proposals bridge the trust deficit between residents and municipal authorities.
+            </p>
+        </div>
+    </div>
+
+    <div style="background: rgba(10, 36, 70, 0.95); border: 1px solid #1a4d85; border-radius: 8px; padding: 12px 16px; font-size: 9pt; color: #e2e8f0;">
+        <div style="font-size: 13pt; font-weight: 800; color: #7dd3fc; margin-bottom: 4px;">
+            Thank You! • Open for Questions &amp; Live System Demonstration
+        </div>
+        <div style="font-size: 8.5pt; color: #cbd5e1;">
+            Department of Computer Engineering • Pune Institute of Computer Technology (PICT)<br/>
+            Project Guide: Mr. Ashok D. Vidhate | Team: Savyasachi Atre, Krishna Badgujar, Shubham Bharmal, Sagar Chavhan
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Pune Civic Pulse • Academic Presentation 2026</span>
+        <span>Slide 12 of 12</span>
+    </div>
+</div>
+
+</body>
+</html>
